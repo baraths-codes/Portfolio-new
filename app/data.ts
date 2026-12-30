@@ -1,6 +1,6 @@
 export type Project = {
   slug: string; number: string; title: string; category: string; summary: string;
-  overview: string; stack: string; github?: string; live?: string; preview: "ledger" | "alumni";
+  overview: string; stack: string; github?: string; live?: string; preview: "ledger";
   screenshot?: string; screenshotAlt?: string;
 };
 export const projects: Project[] = [
@@ -12,12 +12,5 @@ export const projects: Project[] = [
     live: "https://namathu-kanakku.vercel.app", preview: "ledger",
     screenshot: "/images/namathu-kanakku-dashboard.webp",
     screenshotAlt: "Namathu Kanakku mobile dashboard showing pending balances, customers, billing and payments."
-  },
-  {
-    slug: "alumni-association-platform", number: "02", title: "Alumni Association Platform",
-    category: "WEB APPLICATION", summary: "A platform concept focused on connecting alumni and students through a shared digital space.",
-    overview: "The Alumni Association Platform is a web application project focused on supporting communication and engagement between an institution's alumni and current students. Project-specific implementation details and public links can be added once the repository and feature scope are confirmed.",
-    stack: "Web application development",
-    preview: "alumni"
   }
 ];
