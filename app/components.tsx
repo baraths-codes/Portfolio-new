@@ -1,15 +1,17 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 export function Header() {
   return <header className="site-header"><Link className="brand" href="/" aria-label="Barath home">b<span>.</span></Link><nav aria-label="Main navigation"><a href="/#about">About</a><a href="/#skills">Skills</a><a href="/#work">Projects</a><a href="/#experience">Experience</a></nav><a className="nav-cta" href="/#contact">Let’s talk <span>↗</span></a></header>;
 }
 export function Footer() {
   return <footer className="footer"><span>© {new Date().getFullYear()} Barath M.</span><div><a href="https://github.com/baraths-codes" target="_blank" rel="noreferrer">GitHub ↗</a><a href="/#contact">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div></footer>;
 }
-export function ProjectPreview({ kind, title }: { kind: string; title: string }) {
-  return <div className={"project-preview " + kind} role="img" aria-label={title + " project screenshot will be added"}>
-    <div className="preview-placeholder"><span>PROJECT PREVIEW</span><strong>{title}</strong><small>Actual screenshot to be supplied</small></div>
+export function ProjectPreview({ kind, title, screenshot, screenshotAlt }: { kind: string; title: string; screenshot?: string; screenshotAlt?: string }) {
+  return <div className={"project-preview " + kind + (screenshot ? " has-screenshot" : "")} role={screenshot ? undefined : "img"} aria-label={screenshot ? undefined : title + " project screenshot will be added"}>
+    {screenshot ? <Image src={screenshot} alt={screenshotAlt || title} fill sizes="(max-width: 560px) 88vw, (max-width: 800px) 80vw, 44vw" className="project-screenshot" /> :
+      <div className="preview-placeholder"><span>PROJECT PREVIEW</span><strong>{title}</strong><small>Actual screenshot to be supplied</small></div>}
   </div>;
 }
 export function ScreenshotLightbox({ title, children }: { title: string; children: React.ReactNode }) {
